@@ -1,0 +1,10 @@
+export { AdminDashboard } from './AdminDashboard';
+export { CompanyProfilePage } from './CompanyProfilePage';
+export { ServicesPage } from './ServicesPage';
+export { NewsPage } from './NewsPage';
+export { GalleryPage } from './GalleryPage';
+export { PartnersPage } from './PartnersPage';
+export { TeamPage } from './TeamPage';
+export { CareersPage } from './CareersPage';
+export { PortfolioPage } from './PortfolioPage';
+export { AwardsPage } from './AwardsPage';
