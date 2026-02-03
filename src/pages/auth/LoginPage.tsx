@@ -6,30 +6,35 @@ import { Input, Button } from '../../components/common';
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, user } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
     setIsLoading(true);
 
     try {
       await login({ email, password });
-      // Redirect based on role
-      if (email.includes('superadmin')) {
-        navigate('/superadmin/dashboard');
-      } else {
-        navigate('/admin/dashboard');
-      }
+      // Navigation will happen after user state updates
     } catch (err) {
-      setError('Invalid email or password');
+      // Error already shown by toast in AuthContext
+      console.error('Login error:', err);
     } finally {
       setIsLoading(false);
     }
   };
+
+  // Navigate based on user role after successful login
+  React.useEffect(() => {
+    if (user) {
+      if (user.role === 'superadmin') {
+        navigate('/superadmin/dashboard');
+      } else {
+        navigate('/admin/dashboard');
+      }
+    }
+  }, [user, navigate]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-50 to-primary-100 flex items-center justify-center p-4">
@@ -42,12 +47,6 @@ export const LoginPage: React.FC = () => {
         <div className="bg-white rounded-lg shadow-xl p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Sign In</h2>
 
-          {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
-              {error}
-            </div>
-          )}
-
           <form onSubmit={handleSubmit}>
             <Input
               type="email"
@@ -56,6 +55,7 @@ export const LoginPage: React.FC = () => {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@company.com"
               required
+              disabled={isLoading}
               icon={
                 <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
@@ -70,6 +70,7 @@ export const LoginPage: React.FC = () => {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               required
+              disabled={isLoading}
               icon={
                 <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -79,7 +80,7 @@ export const LoginPage: React.FC = () => {
 
             <div className="flex items-center justify-between mb-6">
               <label className="flex items-center">
-                <input type="checkbox" className="rounded border-gray-300 text-primary-600 focus:ring-primary-500" />
+                <input type="checkbox" className="rounded border-gray-300 text-primary-600 focus:ring-primary-500" disabled={isLoading} />
                 <span className="ml-2 text-sm text-gray-600">Remember me</span>
               </label>
               <Link to="/forgot-password" className="text-sm text-primary-600 hover:text-primary-700">
@@ -87,8 +88,8 @@ export const LoginPage: React.FC = () => {
               </Link>
             </div>
 
-            <Button type="submit" variant="primary" className="w-full" isLoading={isLoading}>
-              Sign In
+            <Button type="submit" variant="primary" className="w-full" isLoading={isLoading} disabled={isLoading}>
+              {isLoading ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
 

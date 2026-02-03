@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { Input, Button, Card } from '../components/common';
 
 export const ProfilePage: React.FC = () => {
-  const { user, updateProfile, updatePassword } = useAuth();
+  const { user, updateProfile } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   
@@ -34,10 +34,11 @@ export const ProfilePage: React.FC = () => {
       alert('Passwords do not match!');
       return;
     }
-    await updatePassword(passwordData.oldPassword, passwordData.newPassword);
+    // TODO: Implement password change via API
+    // await updatePassword(passwordData.oldPassword, passwordData.newPassword);
+    alert('Password change feature will be implemented soon!');
     setPasswordData({ oldPassword: '', newPassword: '', confirmPassword: '' });
     setIsChangingPassword(false);
-    alert('Password changed successfully!');
   };
 
   return (

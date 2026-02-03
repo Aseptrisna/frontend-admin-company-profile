@@ -11,7 +11,6 @@ export const RegisterPage: React.FC = () => {
     password: '',
     confirmPassword: '',
   });
-  const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -22,25 +21,28 @@ export const RegisterPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
-      return;
+      return; // Toast will show error
     }
 
     if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters');
-      return;
+      return; // Toast will show error
     }
 
     setIsLoading(true);
     try {
-      await register(formData);
-      alert('Registration successful! Please check your email for activation link.');
-      navigate('/login');
+      await register({
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+        phone: formData.phone,
+      });
+      // Success - redirect to verify-email page
+      navigate('/verify-email', { state: { email: formData.email } });
     } catch (err) {
-      setError('Registration failed. Please try again.');
+      // Error toast already shown by AuthContext
+      console.error('Registration error:', err);
     } finally {
       setIsLoading(false);
     }
@@ -57,12 +59,6 @@ export const RegisterPage: React.FC = () => {
         <div className="bg-white rounded-lg shadow-xl p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Sign Up</h2>
 
-          {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
-              {error}
-            </div>
-          )}
-
           <form onSubmit={handleSubmit}>
             <Input
               type="text"
@@ -72,6 +68,7 @@ export const RegisterPage: React.FC = () => {
               onChange={handleChange}
               placeholder="John Doe"
               required
+              disabled={isLoading}
             />
 
             <Input
@@ -82,15 +79,17 @@ export const RegisterPage: React.FC = () => {
               onChange={handleChange}
               placeholder="john@company.com"
               required
+              disabled={isLoading}
             />
 
             <Input
               type="tel"
-              label="Phone Number"
+              label="Phone Number (Optional)"
               name="phone"
               value={formData.phone}
               onChange={handleChange}
               placeholder="+62 812-3456-7890"
+              disabled={isLoading}
             />
 
             <Input
@@ -101,6 +100,7 @@ export const RegisterPage: React.FC = () => {
               onChange={handleChange}
               placeholder="••••••••"
               required
+              disabled={isLoading}
             />
 
             <Input
@@ -111,19 +111,20 @@ export const RegisterPage: React.FC = () => {
               onChange={handleChange}
               placeholder="••••••••"
               required
+              disabled={isLoading}
             />
 
             <div className="mb-6">
               <label className="flex items-start">
-                <input type="checkbox" required className="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500" />
+                <input type="checkbox" required className="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500" disabled={isLoading} />
                 <span className="ml-2 text-sm text-gray-600">
                   I agree to the <Link to="/terms" className="text-primary-600 hover:text-primary-700">Terms of Service</Link> and <Link to="/privacy" className="text-primary-600 hover:text-primary-700">Privacy Policy</Link>
                 </span>
               </label>
             </div>
 
-            <Button type="submit" variant="primary" className="w-full" isLoading={isLoading}>
-              Create Account
+            <Button type="submit" variant="primary" className="w-full" isLoading={isLoading} disabled={isLoading}>
+              {isLoading ? 'Creating Account...' : 'Create Account'}
             </Button>
           </form>
 

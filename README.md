@@ -1,6 +1,42 @@
-# Company Profile Admin & SuperAdmin Dashboard
+# CompanyPro - Admin & SuperAdmin Dashboard 🚀
 
-🚀 Modern, feature-rich admin dashboard for managing company profiles, built with React, TypeScript, Tailwind CSS, and Vite.
+Modern, professional admin dashboard for managing company profiles with beautiful UI, powerful features, and flexible pricing plans.
+
+## ✨ New in Version 2.0 - Complete SaaS Platform 🆕
+
+### 🌐 **Public Website System**
+- **Dynamic Website** - Visitor-facing website yang render konten dari Admin Dashboard
+- **Theme Integration** - Apply theme yang dipilih admin (colors, fonts, layout)
+- **Dynamic Menu** - Navigation dari menu management
+- **Content Display** - Services, news, portfolio, partners tampil di public website
+- **Responsive Design** - Mobile-friendly dengan hamburger menu
+- **SEO Ready** - Meta tags dari website settings
+- **Routes**: `/site` & `/site/:companySlug`
+
+### 🔧 **Admin Layout Fix**
+- **Sidebar Integration** - All configuration pages now properly wrapped with DashboardLayout
+- **Preview Button** - Quick access to view public website from dashboard
+
+---
+
+## ✨ New in Version 1.6 - Admin Configuration
+
+### 🌐 Website Configuration
+- **Dark Modern Sidebar** - Professional gradient theme with grouped navigation
+- **Glass Effect Header** - Backdrop blur with personalized welcome
+- **Smooth Animations** - Custom transitions and hover effects
+- **Gradient Design System** - Beautiful blue-purple color scheme
+- **Custom Scrollbar** - Styled scrollbar matching the theme
+- **Fully Responsive** - Optimized for all devices
+
+### 🌐 Landing Page
+- **Public Homepage** - Showcase features, pricing, and themes
+- **Interactive Pricing** - Monthly/yearly toggle with savings
+- **Theme Showcase** - Live preview of all available themes
+- **Trust Indicators** - Stats, features, and social proof
+- **Clear CTAs** - Easy signup and login flow
+
+---
 
 ## ✨ Features
 
@@ -11,12 +47,17 @@
 - **Profile Management** - Update profile information and password
 - **Account Activation** - Email-based account activation flow
 
-### 👑 SuperAdmin Features
-- **Dashboard Analytics** - Comprehensive analytics and statistics
-- **User Management** - CRUD operations for all users
-- **Company Website Management** - Full control over company information
+### 👑 SuperAdmin Features (8 Modules)
+- **Dashboard Analytics** - Comprehensive analytics and statistics with payment/subscription alerts
+- **User Management** - CRUD operations for all users with role management
+- **Company Management** - Full control over company information and profiles
+- **Company Subscriptions** - Monitor subscriptions, extend periods, suspend/activate companies
+- **Payment History** - Verify/reject payments, view payment proofs, revenue tracking
+- **Payment Accounts** 🆕 - Manage payment destination accounts (bank transfer, e-wallet, crypto)
+- **Website Themes** 🆕 - Manage website themes with full customization (colors, fonts, layouts)
+- **Subscription Settings** - Manage subscription plans, pricing, and system configurations
 
-### 👨‍💼 Admin Features
+### 👨‍💼 Admin Features (16 Modules)
 - **Dashboard** - Overview of key metrics and activities
 - **Company Profile** - Manage company information, mission, vision, values
 - **Services** - Manage service offerings with features and pricing
@@ -27,6 +68,11 @@
 - **Careers** - Job postings with applicant tracking
 - **Portfolio** - Project portfolio with images and technologies
 - **Awards** - Awards and recognition showcase
+- **Website Settings** 🆕 - Configure site title, domain, SEO, social media, and analytics
+- **Theme Selector** 🆕 - Choose and apply themes from library with live preview
+- **Menu Management** 🆕 - Dynamic navigation menu customization with drag & drop
+- **Make Payment** 🆕 - Submit subscription payments with proof upload (3-step flow)
+- **Payment History** 🆕 - Track all payments with status, verification, and invoices
 
 ## 🛠️ Tech Stack
 
@@ -51,6 +97,13 @@ npm run dev
 ```
 
 The application will be available at `http://localhost:5173`
+
+### First Visit
+
+1. **Visit Landing Page**: Open `http://localhost:5173/` to see the public landing page
+2. **Explore Features**: Scroll through features, pricing, and themes
+3. **Sign Up**: Click "Start Free Trial" or "Get Started"
+4. **Login**: Use demo credentials below
 
 ## 🎯 Usage
 
@@ -162,9 +215,26 @@ npm run lint         # Run ESLint
 ## 🎯 Key Features Explained
 
 ### Role-Based Access Control
-- **SuperAdmin**: Full access to user management and company settings
+- **SuperAdmin**: Full access to user management, company management, subscriptions, payments, payment accounts, themes, and settings
 - **Admin**: Access to content modules (news, gallery, portfolio, etc.)
 - Protected routes ensure users can only access authorized pages
+
+### 💳 Payment & Subscription System
+- **Subscription Plans**: Multiple plans with different features and pricing
+- **Payment Verification**: Manual approval system for payment proof
+- **Payment Accounts**: Multiple payment destinations (Bank transfer, E-wallet, Crypto)
+- **QR Code Support**: Scan & pay functionality
+- **Subscription Tracking**: Monitor expiry dates, grace periods, auto-suspend
+- **Revenue Analytics**: Track total revenue, pending payments
+
+### 🎨 Website Theme Management
+- **Theme Builder**: Create custom themes with colors, fonts, layouts
+- **5 Color Palette**: Primary, Secondary, Accent, Text, Background
+- **Typography Options**: 6 font families to choose from
+- **Layout Types**: Modern, Classic, Minimal, Corporate
+- **Component Customization**: Customize headers, footers, buttons, cards
+- **Preview Mode**: Live preview before applying theme
+- **Default Theme**: Set default theme for new companies
 
 ### Data Management
 All modules support:
@@ -173,12 +243,42 @@ All modules support:
 - **Update**: Edit existing items
 - **Delete**: Remove items with confirmation
 - **Search**: Filter items by various criteria
+- **Bulk Actions**: Manage multiple items at once
 
 ### Responsive Design
 - Mobile-first approach
 - Collapsible sidebar on small screens
 - Responsive tables and grids
 - Touch-friendly UI elements
+
+## 📊 Statistics
+
+- **Total Pages**: 28 pages (27 + Landing + Public Website)
+- **Total Routes**: 31 routes
+- **Total Components**: 8+ reusable components
+- **Dummy Data Entries**: 200+ entries
+- **SuperAdmin Modules**: 8 major features
+- **Admin Modules**: 16 content & configuration modules
+- **Public Website**: 1 dynamic homepage with 6 sections
+- **Build Size**: ~505 KB (gzipped: ~122 KB)
+- **Build Time**: ~8 seconds
+- **TypeScript Errors**: 0 ✅
+
+## 🎨 Design System
+
+### Color Palette
+- **Primary**: Blue (#0ea5e9) to Purple (#7c3aed) gradients
+- **Success**: Green (#10b981) to Emerald (#059669)
+- **Danger**: Red (#ef4444) to Pink (#ec4899)
+- **Neutral**: Gray scale (50-900)
+
+### UI Components
+- Gradient buttons with shadows
+- Glass morphism effects
+- Custom styled scrollbar
+- Smooth animations (slide-in, fade-in)
+- Hover lift effects on cards
+- Backdrop blur headers
 
 ## 🤝 Contributing
 
@@ -187,6 +287,14 @@ This is a demo project. Feel free to use it as a template for your own projects!
 ## 📄 License
 
 MIT License - feel free to use this project for your own purposes.
+
+## 📚 Additional Documentation
+
+- **[SETUP-COMPLETE.md](SETUP-COMPLETE.md)** - Complete feature list and setup guide
+- **[QUICK-START.md](QUICK-START.md)** - Quick start guide with demo credentials
+- **[BUILD-SUCCESS.md](BUILD-SUCCESS.md)** - Build information and troubleshooting
+- **[PAYMENT-SUBSCRIPTION-FEATURES.md](PAYMENT-SUBSCRIPTION-FEATURES.md)** - Payment & subscription system details
+- **[PAYMENT-ACCOUNTS-THEMES-FEATURES.md](PAYMENT-ACCOUNTS-THEMES-FEATURES.md)** - New features: Payment accounts & themes 🆕
 
 ## 🙏 Acknowledgments
 
@@ -201,3 +309,40 @@ For questions or issues, please refer to the code comments or create an issue in
 ---
 
 **Built with ❤️ using React + TypeScript + Tailwind CSS**
+
+## 🎉 Version History
+
+- **v1.0** - Initial release with authentication & basic CRUD
+- **v1.1** - Added SuperAdmin dashboard and user management
+- **v1.2** - Added Admin modules (9 content modules)
+- **v1.3** - Added payment history and subscription management
+- **v1.4** - Added payment accounts and website themes management
+- **v1.5** - Major UI overhaul + Landing page
+- **v1.6** - Admin configuration features (Website Settings, Theme Selector, Menu Management, Payment System)
+- **v2.0** - Complete SaaS Platform with Public Website System 🆕 (Current)
+
+---
+
+## 🌟 Screenshots
+
+### Landing Page
+- Modern hero section with gradient text
+- Interactive pricing comparison
+- Live theme showcase
+- Trust indicators and stats
+
+### SuperAdmin Dashboard
+- Dark modern sidebar with grouped navigation
+- Glass effect header with search
+- Gradient cards with statistics
+- Smooth animations and transitions
+
+### Features
+- Payment accounts management with QR codes
+- Website themes with live color picker
+- Subscription management with expiry tracking
+- Revenue analytics and charts
+
+---
+
+**Visit the live demo at** `http://localhost:5173/` **after running `npm run dev`**

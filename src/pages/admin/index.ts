@@ -8,3 +8,8 @@ export { TeamPage } from './TeamPage';
 export { CareersPage } from './CareersPage';
 export { PortfolioPage } from './PortfolioPage';
 export { AwardsPage } from './AwardsPage';
+export { default as WebsiteSettingsPage } from './WebsiteSettingsPage';
+export { default as ThemeSelectorPage } from './ThemeSelectorPage';
+export { default as MenuManagementPage } from './MenuManagementPage';
+export { default as PaymentPage } from './PaymentPage';
+export { default as PaymentHistoryPage } from './PaymentHistoryPage';
